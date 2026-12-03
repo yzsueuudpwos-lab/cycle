@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>月韻｜經期小幫手 · 宇智速免費小工具</title>
+<meta name="description" content="月韻｜經期小幫手：預測下次經期、排卵日與易孕期。資料只留在你的手機裡，不註冊、不上傳、無廣告。宇智速免費小工具。">
+<meta name="theme-color" content="#FAF9F5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="月韻">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <a class="brand" href="https://yzsueuudpwos-lab.github.io/yzsu/" target="_blank" rel="noopener">宇智速小工具</a>
+    <span class="visit" id="visit" hidden>👀 累積造訪 <b id="visitN">0</b> 人次</span>
+  </header>
+
+  <h1 class="title">月韻<span>｜經期小幫手</span></h1>
+  <p class="privacy">🔒 資料只留在你的手機裡，不註冊、不上傳、無廣告</p>
+
+  <section class="card hero">
+    <div class="ring">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <circle class="r-bg" cx="100" cy="100" r="88"/>
+        <circle class="r-fg" id="ringFg" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="0 100"/>
+      </svg>
+      <div class="ring-in">
+        <div class="r-label" id="rLabel">歡迎使用</div>
+        <div class="r-num"><span id="rNum">—</span><small id="rUnit"></small></div>
+        <div class="r-sub" id="rSub">記下第一次經期開始吧</div>
+      </div>
+    </div>
+    <div class="phase" id="phase" hidden></div>
+    <div class="hint" id="hint" hidden></div>
+    <button class="btn primary big" id="btnToggle" data-ripple>經期今天來了</button>
+    <div class="row2">
+      <button class="btn ghost" id="btnBackfill" data-ripple>補記過去日期</button>
+      <button class="btn ghost" id="btnSettings" data-ripple>週期設定</button>
+    </div>
+  </section>
+
+  <section class="card" id="calCard">
+    <div class="cal-head">
+      <button class="icon-btn" id="prevM" aria-label="上個月" data-ripple>‹</button>
+      <div class="cal-title" id="calTitle"></div>
+      <button class="icon-btn" id="nextM" aria-label="下個月" data-ripple>›</button>
+    </div>
+    <div class="dow"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+    <div class="grid" id="grid"></div>
+    <div class="legend">
+      <span><i class="lg period"></i>已記錄經期</span>
+      <span><i class="lg pred"></i>預測經期</span>
+      <span><i class="lg fert"></i>易孕期</span>
+      <span><i class="lg ovu"></i>預計排卵日</span>
+    </div>
+    <p class="tip">點任一天可記錄經血量、症狀與心情</p>
+  </section>
+
+  <section class="card">
+    <h2>週期統計</h2>
+    <div class="stats">
+      <div><b id="stCycle">28</b><small>平均週期（天）</small></div>
+      <div><b id="stPeriod">5</b><small>平均經期（天）</small></div>
+      <div><b id="stCount">0</b><small>已記錄次數</small></div>
+    </div>
+    <div class="bars" id="bars"></div>
+    <p class="note" id="statNote"></p>
+  </section>
+
+  <section class="card brandcard">
+    <div class="b-line">✨ 由 <b>宇智速</b> 免費製作・免下載、免註冊、資料只留你手機</div>
+    <div class="row2 col">
+      <button class="btn primary" id="btnWish" data-ripple>💬 許願新功能 / 給建議</button>
+      <a class="btn ghost" href="https://yzsueuudpwos-lab.github.io/yzsu/" target="_blank" rel="noopener" data-ripple>逛逛宇智速更多免費小工具 →</a>
+    </div>
+    <button class="link" id="btnBackup">備份與還原 · 清除紀錄</button>
+  </section>
+
+  <footer class="foot">週期與排卵推算僅供日常健康紀錄參考，不可作為避孕或醫療診斷依據。</footer>
+</main>
+
+<div class="install" id="install" hidden>
+  <span id="installTxt">📲 加入主畫面，像 App 一樣一點就開</span>
+  <button class="btn mini" id="installGo" hidden>加入</button>
+  <button class="x" id="installX" aria-label="關閉">✕</button>
+</div>
+
+<!-- 當日紀錄 -->
+<div class="modal" id="mDay" hidden><div class="mcard" role="dialog" aria-modal="true">
+  <h3 id="dayTitle">紀錄</h3>
+  <div class="lbl">經血量</div>
+  <div class="chips single" id="flowChips">
+    <button data-v="spot">點狀</button><button data-v="light">少</button><button data-v="mid">中</button><button data-v="heavy">多</button>
+  </div>
+  <div class="lbl">症狀</div>
+  <div class="chips" id="symChips">
+    <button>經痛</button><button>腰痠</button><button>頭痛</button><button>水腫</button><button>疲倦</button><button>長痘</button><button>胸部脹痛</button><button>情緒起伏</button>
+  </div>
+  <div class="lbl">心情</div>
+  <div class="chips single moods" id="moodChips">
+    <button data-v="😊">😊</button><button data-v="😌">😌</button><button data-v="😐">😐</button><button data-v="😢">😢</button><button data-v="😡">😡</button><button data-v="😴">😴</button>
+  </div>
+  <input class="inp" id="dayNote" maxlength="60" placeholder="一句備註（選填）" autocomplete="off">
+  <div class="row2">
+    <button class="btn ghost" id="dayStart" data-ripple>這天經期開始</button>
+    <button class="btn primary" id="daySave" data-ripple>儲存</button>
+  </div>
+  <button class="mclose" data-close aria-label="關閉">✕</button>
+</div></div>
+
+<!-- 補記 -->
+<div class="modal" id="mBack" hidden><div class="mcard" role="dialog" aria-modal="true">
+  <h3>補記過去經期</h3>
+  <div class="lbl">開始日</div><input class="inp" type="date" id="bkStart">
+  <div class="lbl">結束日（不確定可留空）</div><input class="inp" type="date" id="bkEnd">
+  <div class="msg" id="bkMsg"></div>
+  <button class="btn primary" id="bkSave" data-ripple>儲存這次經期</button>
+  <div class="lbl">已記錄的經期</div>
+  <div class="plist" id="plist"></div>
+  <button class="mclose" data-close aria-label="關閉">✕</button>
+</div></div>
+
+<!-- 設定 -->
+<div class="modal" id="mSet" hidden><div class="mcard" role="dialog" aria-modal="true">
+  <h3>週期設定</h3>
+  <label class="swrow"><span>自動從紀錄計算平均<small>取最近 6 次有效週期，排除小於 18 或大於 60 天</small></span><input type="checkbox" switch id="swAuto"></label>
+  <div class="lbl">預設週期天數（紀錄不足時使用）</div>
+  <div class="stepper"><button data-step="cycle:-1" data-ripple>−</button><input class="inp" id="setCycle" inputmode="numeric" maxlength="2"><button data-step="cycle:1" data-ripple>＋</button></div>
+  <div class="lbl">預設經期天數</div>
+  <div class="stepper"><button data-step="period:-1" data-ripple>−</button><input class="inp" id="setPeriod" inputmode="numeric" maxlength="2"><button data-step="period:1" data-ripple>＋</button></div>
+  <button class="btn primary" id="setSave" data-ripple>儲存設定</button>
+  <button class="mclose" data-close aria-label="關閉">✕</button>
+</div></div>
+
+<!-- 備份 -->
+<div class="modal" id="mBk" hidden><div class="mcard" role="dialog" aria-modal="true">
+  <h3>備份與還原</h3>
+  <p class="note">所有紀錄只在這支手機的瀏覽器裡。換手機前，先匯出備份檔再匯入即可。</p>
+  <button class="btn primary" id="bkExport" data-ripple>匯出備份檔 (JSON)</button>
+  <label class="btn ghost filebtn" data-ripple>匯入還原<input type="file" id="bkFile" accept="application/json,.json" hidden></label>
+  <button class="btn danger" id="bkClear" data-ripple>清除全部紀錄</button>
+  <div class="msg" id="bkMsg2"></div>
+  <button class="mclose" data-close aria-label="關閉">✕</button>
+</div></div>
+
+<!-- 許願抽屜 -->
+<div class="sheet-wrap" id="sheet" hidden>
+  <div class="sheet-bg" data-sclose></div>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="handle" id="handle"></div>
+    <div class="seg" id="seg"><button class="on" data-p="wish">許願</button><button data-p="fb">給建議</button><button data-p="wall">許願牆</button><i></i></div>
+    <div class="pane" data-pane="wish">
+      <input class="inp" id="wTitle" maxlength="40" placeholder="想要什麼新功能？（一句話）" autocomplete="off">
+      <textarea class="inp" id="wBody" maxlength="500" rows="3" placeholder="多說一點點（選填）"></textarea>
+      <input class="inp" id="wNick" maxlength="20" placeholder="暱稱（選填）" autocomplete="off">
+      <input class="hp" id="wHp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn primary" id="wSend" data-ripple>送出許願</button>
+    </div>
+    <div class="pane" data-pane="fb" hidden>
+      <div class="stars" id="stars"><button>★</button><button>★</button><button>★</button><button>★</button><button>★</button></div>
+      <textarea class="inp" id="fBody" maxlength="500" rows="4" placeholder="哪裡好用、哪裡卡卡的，都歡迎告訴我們" ></textarea>
+      <input class="inp" id="fNick" maxlength="20" placeholder="暱稱（選填）" autocomplete="off">
+      <button class="btn primary" id="fSend" data-ripple>送出建議</button>
+    </div>
+    <div class="pane" data-pane="wall" hidden><div id="wall" class="wall"><p class="note">載入中…</p></div></div>
+    <div class="msg" id="sMsg"></div>
+    <div class="sheet-note">許願內容經宇智速確認後才會公開在許願牆。</div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="done" id="done" hidden><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l8 8 15-17"/></svg></div>
+<script src="app.js"></script>
+</body>
+</html>
