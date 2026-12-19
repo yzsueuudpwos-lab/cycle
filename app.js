@@ -370,7 +370,7 @@ function sendFb(kind,title,content,nick,contact,rate,btn){
     btn.disabled=false;doneMark();$('#wTitle').value=$('#wBody').value=$('#fBody').value='';
     if($('#wContact'))$('#wContact').value='';if($('#fContact'))$('#fContact').value='';
     rating=0;$$('#stars button').forEach(function(x){x.classList.remove('on')});
-    m.className='msg ok';m.textContent='已送進宇智速共用許願池，謝謝你！🙌';
+    m.className='msg ok';m.textContent=catMode==='collab'?'收到你的合作洽談留言了！宇智速會盡快聯繫你。':'已送進宇智速共用許願池，謝謝你！🙌';
   }).catch(function(){btn.disabled=false;m.textContent='送出失敗，請稍後再試，或直接點下方按鈕加官方 LINE'});
 }
 $('#wSend').addEventListener('click',function(){sendFb('wish',$('#wTitle').value.trim(),$('#wBody').value.trim(),$('#wNick').value.trim(),($('#wContact')?$('#wContact').value.trim():''),0,this)});
