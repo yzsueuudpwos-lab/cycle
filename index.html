@@ -154,6 +154,10 @@
   <div class="sheet-bg" data-sclose></div>
   <div class="sheet" role="dialog" aria-modal="true">
     <div class="handle" id="handle"></div>
+    <div class="yzsu-cat" id="catSeg" role="tablist" aria-label="留言類型" style="display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 0 10px;border-radius:16px;background:#F6F2EC">
+      <button type="button" role="tab" data-cat="wish" aria-selected="true" style="min-height:40px;border:0;border-radius:12px;font:inherit;font-weight:900;font-size:15px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08);cursor:pointer">💡 許願／建議</button>
+      <button type="button" role="tab" data-cat="collab" aria-selected="false" style="min-height:40px;border:0;border-radius:12px;font:inherit;font-weight:900;font-size:15px;background:none;cursor:pointer">🤝 合作洽談</button>
+    </div>
     <div class="seg" id="seg"><button class="on" data-p="wish">許願</button><button data-p="fb">給建議</button><button data-p="wall">許願牆</button><i></i></div>
     <div class="pane" data-pane="wish">
       <input class="inp" id="wTitle" maxlength="60" placeholder="想要什麼新功能？（一句話）" autocomplete="off">
@@ -179,7 +183,7 @@
 
 <div class="toast" id="toast"></div>
 <div class="done" id="done" hidden><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l8 8 15-17"/></svg></div>
-<script src="shared-wish.js?v=20261219"></script>
-<script src="app.js?v=20261219-wish"></script>
+<script src="shared-wish.js?v=20261219c"></script>
+<script src="app.js?v=20261219-collab"></script>
 </body>
 </html>

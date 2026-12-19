@@ -313,8 +313,28 @@ $('#bkClear').addEventListener('click',function(){
 });
 
 /* ---------- 許願抽屜 ---------- */
-var sheet=$('#sheet'),pane='wish',rating=0;
-function openSheet(){sheet.hidden=false;sheet.classList.remove('closing');void sheet.offsetWidth;sheet.classList.add('show');$('#sMsg').textContent=''}
+var sheet=$('#sheet'),pane='wish',rating=0,catMode='wish';
+(function(){
+  var box=$('#catSeg'); if(!box) return;
+  var orig={wt:$('#wTitle').getAttribute('placeholder'),wb:$('#wBody').getAttribute('placeholder'),wc:$('#wContact').getAttribute('placeholder'),ws:$('#wSend').textContent};
+  function setCat(c){
+    catMode=c==='collab'?'collab':'wish'; var col=catMode==='collab';
+    $$('#catSeg [data-cat]').forEach(function(b){var on=b.dataset.cat===catMode;b.setAttribute('aria-selected',on?'true':'false');b.style.background=on?'#fff':'none';b.style.boxShadow=on?'0 2px 8px rgba(0,0,0,.08)':'none'});
+    $('#seg').hidden=col;
+    if(col){ setPane('wish');
+      $('#wTitle').setAttribute('placeholder','合作洽談留言（一句話）');
+      $('#wBody').setAttribute('placeholder','想討論客製網站、AI 自動化、異業合作或其他商業想法，歡迎留言…');
+      $('#wContact').setAttribute('placeholder','聯絡方式（建議填寫 LINE ID、電話或 Email，方便我們聯繫您）');
+      $('#wSend').textContent='送出合作留言 🤝';
+    } else {
+      $('#wTitle').setAttribute('placeholder',orig.wt);$('#wBody').setAttribute('placeholder',orig.wb);$('#wContact').setAttribute('placeholder',orig.wc);$('#wSend').textContent=orig.ws;
+    }
+    $('#sMsg').textContent='';
+  }
+  box.addEventListener('click',function(e){var b=e.target.closest('[data-cat]');if(b){haptic(8);setCat(b.dataset.cat)}});
+  window.__cycleSetCat=setCat;
+})();
+function openSheet(){if(window.__cycleSetCat)window.__cycleSetCat('wish');sheet.hidden=false;sheet.classList.remove('closing');void sheet.offsetWidth;sheet.classList.add('show');$('#sMsg').textContent=''}
 function closeSheet(){if(sheet.hidden)return;sheet.classList.add('closing');sheet.classList.remove('show');setTimeout(function(){sheet.hidden=true;sheet.classList.remove('closing');$('.sheet',sheet).style.transform=''},RM?0:150)}
 $('#btnWish').addEventListener('click',openSheet);
 $$('[data-sclose]').forEach(function(e){e.addEventListener('click',closeSheet)});
@@ -346,7 +366,7 @@ function sendFb(kind,title,content,nick,contact,rate,btn){
   if(nick)parts.push('（'+nick+'）');
   var wishText=parts.join('\n').trim().slice(0,1000);
   btn.disabled=true;
-  window.YZSU_SHARED_WISH.submitWish({site:'月韻經期小幫手',siteUrl:window.location.href,wish:wishText,contact:contact||''}).then(function(){
+  window.YZSU_SHARED_WISH.submitWish({site:'月韻經期小幫手',siteUrl:window.location.href,wish:wishText,contact:contact||'',category:catMode}).then(function(){
     btn.disabled=false;doneMark();$('#wTitle').value=$('#wBody').value=$('#fBody').value='';
     if($('#wContact'))$('#wContact').value='';if($('#fContact'))$('#fContact').value='';
     rating=0;$$('#stars button').forEach(function(x){x.classList.remove('on')});
