@@ -156,26 +156,30 @@
     <div class="handle" id="handle"></div>
     <div class="seg" id="seg"><button class="on" data-p="wish">許願</button><button data-p="fb">給建議</button><button data-p="wall">許願牆</button><i></i></div>
     <div class="pane" data-pane="wish">
-      <input class="inp" id="wTitle" maxlength="40" placeholder="想要什麼新功能？（一句話）" autocomplete="off">
-      <textarea class="inp" id="wBody" maxlength="500" rows="3" placeholder="多說一點點（選填）"></textarea>
+      <input class="inp" id="wTitle" maxlength="60" placeholder="想要什麼新功能？（一句話）" autocomplete="off">
+      <textarea class="inp" id="wBody" maxlength="1000" rows="3" placeholder="多說一點點（選填）"></textarea>
       <input class="inp" id="wNick" maxlength="20" placeholder="暱稱（選填）" autocomplete="off">
+      <input class="inp" id="wContact" maxlength="120" placeholder="Email 或 LINE（選填，做好通知你）" autocomplete="off">
       <input class="hp" id="wHp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn primary" id="wSend" data-ripple>送出許願</button>
     </div>
     <div class="pane" data-pane="fb" hidden>
       <div class="stars" id="stars"><button>★</button><button>★</button><button>★</button><button>★</button><button>★</button></div>
-      <textarea class="inp" id="fBody" maxlength="500" rows="4" placeholder="哪裡好用、哪裡卡卡的，都歡迎告訴我們" ></textarea>
+      <textarea class="inp" id="fBody" maxlength="1000" rows="4" placeholder="哪裡好用、哪裡卡卡的，都歡迎告訴我們" ></textarea>
       <input class="inp" id="fNick" maxlength="20" placeholder="暱稱（選填）" autocomplete="off">
+      <input class="inp" id="fContact" maxlength="120" placeholder="Email 或 LINE（選填）" autocomplete="off">
       <button class="btn primary" id="fSend" data-ripple>送出建議</button>
     </div>
     <div class="pane" data-pane="wall" hidden><div id="wall" class="wall"><p class="note">載入中…</p></div></div>
     <div class="msg" id="sMsg"></div>
-    <div class="sheet-note">許願內容經宇智速確認後才會公開在許願牆。</div>
+    <a class="btn" id="sheetLineBtn" href="https://lin.ee/sp7xKD6" target="_blank" rel="noopener noreferrer" style="margin-top:8px;background:#06C755;color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;box-sizing:border-box">💬 直接加宇智速官方 LINE（@551nbgfj）</a>
+    <div class="sheet-note">許願內容會送進宇智速共用許願池，確認後才會公開在許願牆。</div>
   </div>
 </div>
 
 <div class="toast" id="toast"></div>
 <div class="done" id="done" hidden><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l8 8 15-17"/></svg></div>
-<script src="app.js"></script>
+<script src="shared-wish.js?v=20261219"></script>
+<script src="app.js?v=20261219-wish"></script>
 </body>
 </html>

@@ -334,24 +334,34 @@ $('#seg').addEventListener('click',function(e){var b=e.target.closest('button');
 })();
 $$('#stars button').forEach(function(b,i){b.addEventListener('click',function(){rating=i+1;haptic(8);$$('#stars button').forEach(function(x,j){x.classList.toggle('on',j<rating)})})});
 function post(path,body){return fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'失敗');return j})})}
-function sendFb(kind,title,content,nick,rate,btn){
+function sendFb(kind,title,content,nick,contact,rate,btn){
   var m=$('#sMsg');m.className='msg';
+  if($('#wHp')&&$('#wHp').value)return;
   if(!title&&!content){m.textContent='請先寫點內容喔';return}
+  var parts=[];
+  if(kind==='feedback')parts.push('【建議】');
+  if(title)parts.push(title);
+  if(content)parts.push(content);
+  if(rate)parts.push('評分：'+rate+'/5');
+  if(nick)parts.push('（'+nick+'）');
+  var wishText=parts.join('\n').trim().slice(0,1000);
   btn.disabled=true;
-  post('/feedback',{kind:kind,app_name:'經期小幫手',title:title||content.slice(0,20),content:content,nickname:nick,rating:rate||undefined,website:$('#wHp').value}).then(function(){
-    btn.disabled=false;doneMark();$('#wTitle').value=$('#wBody').value=$('#fBody').value='';rating=0;$$('#stars button').forEach(function(x){x.classList.remove('on')});
-    m.className='msg ok';m.textContent='收到了，謝謝你！🙌';
-  }).catch(function(e){btn.disabled=false;m.textContent=(e&&e.message)||'送出失敗，請稍後再試'});
+  window.YZSU_SHARED_WISH.submitWish({site:'月韻經期小幫手',siteUrl:window.location.href,wish:wishText,contact:contact||''}).then(function(){
+    btn.disabled=false;doneMark();$('#wTitle').value=$('#wBody').value=$('#fBody').value='';
+    if($('#wContact'))$('#wContact').value='';if($('#fContact'))$('#fContact').value='';
+    rating=0;$$('#stars button').forEach(function(x){x.classList.remove('on')});
+    m.className='msg ok';m.textContent='已送進宇智速共用許願池，謝謝你！🙌';
+  }).catch(function(){btn.disabled=false;m.textContent='送出失敗，請稍後再試，或直接點下方按鈕加官方 LINE'});
 }
-$('#wSend').addEventListener('click',function(){sendFb('wish',$('#wTitle').value.trim(),$('#wBody').value.trim(),$('#wNick').value.trim(),0,this)});
-$('#fSend').addEventListener('click',function(){sendFb('feedback','',$('#fBody').value.trim(),$('#fNick').value.trim(),rating,this)});
+$('#wSend').addEventListener('click',function(){sendFb('wish',$('#wTitle').value.trim(),$('#wBody').value.trim(),$('#wNick').value.trim(),($('#wContact')?$('#wContact').value.trim():''),0,this)});
+$('#fSend').addEventListener('click',function(){sendFb('feedback','',$('#fBody').value.trim(),$('#fNick').value.trim(),($('#fContact')?$('#fContact').value.trim():''),rating,this)});
 var voted=[];try{voted=JSON.parse(localStorage.getItem('yueyun_voted')||'[]')}catch(e){}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function loadWall(){
   var w=$('#wall');
-  fetch(API+'/wishes').then(function(r){return r.json()}).then(function(a){
+  window.YZSU_SHARED_WISH.loadPublicWishes('月韻經期小幫手').then(function(a){
     if(!a.length){w.innerHTML='<p class="note">還沒有公開的許願，當第一個吧！</p>';return}
-    w.innerHTML=a.map(function(x){var v=voted.indexOf(x.id)>-1;return '<div class="w"><div class="t">'+esc(x.title)+(x.content?'<small>'+esc(x.content)+'</small>':'')+'</div><button class="'+(v?'v':'')+'" data-v="'+x.id+'">👍 '+x.votes+'</button></div>'}).join('');
+    w.innerHTML=a.map(function(x){return '<div class="w"><div class="t">'+esc(x.wish)+(x.reply?'<small>宇智速回覆：'+esc(x.reply)+'</small>':'')+'</div></div>'}).join('');
   }).catch(function(){w.innerHTML='<p class="note">暫時連不上許願牆，晚點再看看</p>'});
 }
 $('#wall').addEventListener('click',function(e){
